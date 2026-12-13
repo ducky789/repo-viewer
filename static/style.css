@@ -269,7 +269,7 @@ button.btn { font-family: inherit; }
 /* Code view */
 .blob-body { min-width: 0; }
 .code { overflow-x: auto; }
-.code table { width: 100%; font-family: var(--mono); font-size: 13px; line-height: 20px; tab-size: 4; -moz-tab-size: 4; }
+.code table { width: 100%; font-family: var(--mono); font-size: 12px; line-height: 20px; tab-size: 4; -moz-tab-size: 4; }
 .blob-body > .code { padding: 12px 0; }
 .code td { padding: 0; vertical-align: top; }
 .code td.ln { width: 1%; min-width: 56px; padding: 0 12px 0 16px; text-align: right; color: var(--muted); user-select: none; -webkit-user-select: none; }
@@ -296,7 +296,7 @@ button.btn { font-family: inherit; }
 .markdown img { max-width: 100%; }
 .markdown code { background: var(--code-bg); padding: 0.15em 0.4em; border-radius: 5px; font-size: 85%; }
 .markdown pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; line-height: 1.45; tab-size: 4; -moz-tab-size: 4; }
-.markdown pre code { background: none; padding: 0; font-size: 13px; }
+.markdown pre code { background: none; padding: 0; font-size: 13.6px; }
 .markdown blockquote { margin: 0 0 16px; padding: 0 1em; color: var(--muted); border-left: 3px solid var(--border); }
 .markdown table { display: block; overflow-x: auto; margin-bottom: 16px; }
 .markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 13px; }
