@@ -12,10 +12,25 @@ const DARK_THEME: &str = "github_dark";
 
 fn theme_css(name: &str) -> String {
     let theme = themes::get(name).unwrap_or_else(|_| panic!("lumis theme {name} not found"));
-    CssBuilder::new(&theme)
+    let css = CssBuilder::new(&theme)
         .container_selector(".hl")
         .layout(false)
-        .build()
+        .build();
+    without_container_background(&css)
+}
+
+/// Drop the theme's background from the `.hl` container rule, so highlighted code
+/// sits on the same background as the rest of the page (SPEC §12.3).
+fn without_container_background(css: &str) -> String {
+    let start = css.find(".hl {").expect("theme CSS has a .hl rule");
+    let end = start + css[start..].find('}').expect("closed .hl rule");
+    let rule: String = css[start..end]
+        .lines()
+        .filter(|l| !l.trim_start().starts_with("background-color:"))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    assert!(rule.len() < end - start, "the .hl rule has no background-color");
+    format!("{}{}{}", &css[..start], rule, &css[end..])
 }
 
 fn hex(bytes: &[u8]) -> String {
