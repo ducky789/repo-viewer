@@ -1,0 +1,5 @@
+<svg class="lang-bar" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">{% for lang in languages %}<rect x="{{ lang.x }}" width="{{ lang.width }}" height="8" fill="{{ lang.color }}"/>{% endfor %}{% for lang in languages %}{% if lang.x > 0 %}<line class="lang-sep" x1="{{ lang.x }}" x2="{{ lang.x }}" y1="0" y2="8" vector-effect="non-scaling-stroke"/>{% endif %}{% endfor %}</svg>
+<ul class="lang-list">
+  {% for lang in languages %}<li><svg class="lang-dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="{{ lang.color }}"/></svg><span class="lang-name">{{ lang.name }}</span> <span class="muted">{{ lang.percent }}</span> <span class="muted lang-lines">({{ lang.lines }})</span></li>
+  {% endfor %}
+</ul>

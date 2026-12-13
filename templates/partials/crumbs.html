@@ -1,0 +1,1 @@
+<div class="crumbs">{% for c in nav.crumbs %}{% if !loop.first %}<span class="sep">/</span>{% endif %}<a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}{% if let Some(last) = nav.last %}<span class="sep">/</span><span class="current">{{ last }}</span>{% endif %}</div>

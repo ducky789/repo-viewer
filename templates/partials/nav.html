@@ -1,0 +1,14 @@
+<details class="rev-select">
+  <summary class="select">{{ crate::render::icons::GIT_BRANCH|safe }}<span class="label">{{ nav.selector.label }}</span>{{ crate::render::icons::CHEVRONS_UP_DOWN|safe }}</summary>
+  <div class="rev-menu">
+    {% if !nav.selector.branches.is_empty() %}
+    <h3>Branches</h3>
+    {% for b in nav.selector.branches %}<a href="{{ b.url }}"{% if b.current %} class="current"{% endif %}>{{ b.name }}</a>{% endfor %}
+    {% endif %}
+    {% if !nav.selector.tags.is_empty() %}
+    <h3>Tags</h3>
+    {% for t in nav.selector.tags %}<a href="{{ t.url }}"{% if t.current %} class="current"{% endif %}>{{ t.name }}</a>{% endfor %}
+    {% endif %}
+    <a class="all" href="{{ nav.selector.refs_url }}">View all refs</a>
+  </div>
+</details>

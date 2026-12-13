@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  {% include "partials/nav.html" %}
+  {% include "partials/crumbs.html" %}
+  <span class="file-meta">{{ size }}{% if let Some(n) = lines %}<span class="dot">·</span>{{ n }} line{% if *n != 1 %}s{% endif %}{% endif %}</span>
+  <div class="toolbar-right icon-group">
+    {% if let Some(t) = toggle %}<a class="btn" href="{{ t.1 }}">{% if t.0 == "Preview" %}{{ crate::render::icons::EYE|safe }}{% else %}{{ crate::render::icons::CODE|safe }}{% endif %}{{ t.0 }}</a>{% endif %}
+    {% if copyable %}{{ crate::web::pages::common::copy_url_button(raw_url, "Copy file contents")|safe }}{% endif %}
+    <a class="btn btn-icon" href="{{ raw_url }}" title="Raw" aria-label="Raw">{{ crate::render::icons::FILE_TEXT|safe }}</a>
+    <a class="btn btn-icon" href="{{ history_url }}" title="History" aria-label="History">{{ crate::render::icons::CLOCK|safe }}</a>
+    <a class="btn btn-icon" href="{{ permalink }}" title="Permalink" aria-label="Permalink">{{ crate::render::icons::LINK|safe }}</a>
+  </div>
+</div>
+<div class="blob-body">
+  {% match body %}
+  {% when BlobBody::Symlink(target) %}
+  <pre class="plain-pre">{{ target }}</pre>
+  {% when BlobBody::Lfs(pointer) %}
+  <div class="card-body"><p>This file is stored with Git LFS, which is not supported.</p><pre class="plain-pre">{{ pointer }}</pre></div>
+  {% when BlobBody::Image(src) %}
+  <div class="center"><img src="{{ src }}" alt="{{ name }}"></div>
+  {% when BlobBody::Binary %}
+  <div class="center muted">Binary file not shown. <a href="{{ raw_url }}">View raw</a></div>
+  {% when BlobBody::TooLarge %}
+  <div class="center muted">File is too large to display. <a href="{{ raw_url }}">View raw</a></div>
+  {% when BlobBody::Markdown(html) %}
+  <div class="card-body markdown">{{ html|safe }}</div>
+  {% when BlobBody::Code { lines: code, highlighted, invalid_utf8 } %}
+  {% if *invalid_utf8 %}<div class="card-body muted">This file contains invalid UTF-8 sequences.</div>{% endif %}
+  <div class="code{% if *highlighted %} hl{% endif %}">
+    <table>
+      {% for line in code %}<tr id="L{{ loop.index }}"><td class="ln"><a href="#L{{ loop.index }}">{{ loop.index }}</a></td><td class="lc">{% if *highlighted %}{{ line|safe }}{% else %}{{ line }}{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endmatch %}
+</div>
+{% endblock %}

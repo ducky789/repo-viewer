@@ -1,0 +1,93 @@
+---
+source: tests/web_pages.rs
+expression: /tree/main/docs
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Browser UI (e.g. the iPhone status bar area) in the page color: --page-bg in style.css. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>docs at main · demo - repo-viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css?v=[hash]">
+<script src="/static/app.js?v=[hash]" defer></script>
+
+
+</head>
+<body>
+<div class="site-body"><div class="wrap">
+
+<div class="repo-head">
+  <div class="repo-title-row">
+  <h1 class="repo-title"><a class="name" href="/">demo</a></h1>
+  </div>
+  <p class="repo-description">Demo repository</p>
+</div>
+<nav class="tabs">
+  <a class="tab active" href="/"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Code</a>
+  <a class="tab " href="/commits"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></svg>Commits</a>
+  <a class="tab " href="/refs"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>Refs</a>
+</nav>
+<main class="card repo-card">
+
+
+
+<div class="toolbar">
+  <details class="rev-select">
+  <summary class="select"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg><span class="label">main</span><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></summary>
+  <div class="rev-menu">
+    
+    <h3>Branches</h3>
+    <a href="/tree/main/docs" class="current">main</a><a href="/tree/feature/x/docs">feature/x</a>
+    
+    
+    <h3>Tags</h3>
+    <a href="/tree/v1.0/docs">v1.0</a>
+    
+    <a class="all" href="/refs">View all refs</a>
+  </div>
+</details>
+  <div class="crumbs"><a href="/tree/main">demo</a><span class="sep">/</span><span class="current">docs</span></div>
+  
+  <div class="toolbar-right">
+    <a class="btn btn-icon" href="/tree/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/docs" title="Permalink" aria-label="Permalink"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+  </div>
+  
+</div>
+
+
+
+<div class="latest-commit">
+  <span class="author" title="Test Author"><span class="author-avatar author-initial" aria-hidden="true">T</span><span class="author-name">Test Author</span></span><span class="dot">·</span><a class="subject" href="/commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba">Initial import</a><span class="dot">·</span><time datetime="2026-03-04T05:06:07+00:00" title="2026-03-04 05:06:07 +00:00">2026-03-04 05:06</time>
+  <a class="mono sha" href="/commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba">874417d</a>
+</div>
+
+<div class="card-section">
+<ul class="entries">
+  <li class="entry up"><span class="twisty"></span><span class="icon"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 9 9 4 4 9"/><path d="M20 20h-7a4 4 0 0 1-4-4V4"/></svg></span><a class="entry-name" href="/tree/main">..</a><span class="entry-time"></span></li>
+  
+  <li class="entry file">
+    <span class="twisty"></span>
+    <span class="icon"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></svg></span>
+    <a class="entry-name" href="/blob/main/docs/guide.md" title="guide.md">guide.md</a>
+    <span class="muted entry-lines">(2 lines)</span>
+    <span class="entry-time"><a href="/commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba"><time datetime="2026-03-04T05:06:07+00:00" title="Initial import (2026-03-04 05:06:07 +00:00)">2026-03-04</time></a></span>
+  </li>
+  
+</ul>
+</div>
+
+
+
+</main>
+
+
+
+
+
+</div></div>
+</body>
+</html>

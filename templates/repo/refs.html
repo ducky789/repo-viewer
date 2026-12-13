@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card-section">
+  <h2 class="section-head">{{ crate::render::icons::GIT_BRANCH|safe }}Branches <span class="count">{{ branches.len() }}</span></h2>
+  {% if branches.is_empty() %}<p class="muted">No branches.</p>{% endif %}
+  <ul class="ref-list">
+  {% for b in branches %}
+    <li>
+      <a class="ref-name" href="{{ b.url }}">{{ b.name }}</a>{% if b.default %}<span class="pill">Default</span>{% endif %}
+      <a class="subject" href="{{ b.commit_url }}">{{ b.summary }}</a>
+      <time datetime="{{ b.time.iso }}" title="{{ b.time.full }}">{{ b.time.text }}</time>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+<section class="card-section">
+  <h2 class="section-head">{{ crate::render::icons::TAG|safe }}Tags <span class="count">{{ tags.len() }}</span></h2>
+  {% if tags.is_empty() %}<p class="muted">No tags.</p>{% endif %}
+  <ul class="ref-list">
+  {% for t in tags %}
+    <li>
+      <a class="ref-name" href="{{ t.url }}">{{ t.name }}</a>
+      <span class="subject">{% if let Some(s) = t.subject %}{{ s }}{% endif %}</span>
+      <time datetime="{{ t.time.iso }}" title="{{ t.time.full }}">{{ t.time.text }}</time>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}

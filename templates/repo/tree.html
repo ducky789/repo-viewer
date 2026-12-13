@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+{% if empty %}
+<div class="card-body empty">
+  <p>This repository has no commits yet.</p>
+</div>
+{% endif %}
+{% if let Some(nav) = nav %}
+<div class="toolbar">
+  {% include "partials/nav.html" %}
+  {% if summary.is_none() %}{% include "partials/crumbs.html" %}{% endif %}
+  {% if summary.is_none() %}
+  <div class="toolbar-right">
+    <a class="btn btn-icon" href="{{ permalink }}" title="Permalink" aria-label="Permalink">{{ crate::render::icons::LINK|safe }}</a>
+  </div>
+  {% endif %}
+</div>
+{% if computing %}<p class="notice">Some commit information is still being computed. Reload the page to see it.</p>{% endif %}
+{% if let Some(s) = summary %}
+<div class="overview">
+  <section class="files-col">
+    <h2 class="section-head">{{ crate::render::icons::FOLDER_TREE|safe }}Files</h2>
+    {% include "partials/entries.html" %}
+  </section>
+  <aside class="side-col">
+    {% if !s.recent.is_empty() %}
+    <section class="side-section">
+      <h2 class="section-head"><a href="/commits">{{ crate::render::icons::LIST|safe }}Commits</a></h2>
+      {% for c in s.recent %}
+      <div class="side-commit">
+        <a class="subject" href="{{ c.url }}">{{ c.summary }}</a>
+        <div class="meta">{% let a = c.author %}{% include "partials/author.html" %}<span class="dot">·</span><time datetime="{{ c.time.iso }}" title="{{ c.time.full }}">{{ c.time.text }}</time><a class="mono sha" href="{{ c.url }}">{{ c.short }}</a></div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+    <section class="side-section">
+      <h2 class="section-head"><a href="{{ s.refs_url }}">{{ crate::render::icons::GIT_BRANCH|safe }}Branches <span class="count">{{ s.branches }}</span></a></h2>
+      {% for b in s.branch_list %}
+      <div class="side-ref"><a href="{{ b.url }}">{{ b.name }}</a><span class="dot">·</span><time datetime="{{ b.time.iso }}" title="{{ b.time.full }}">{{ b.time.date }}</time>{% if let Some(badge) = b.badge %}<span class="pill">{{ badge }}</span>{% endif %}</div>
+      {% endfor %}
+    </section>
+    {% if s.tags > 0 %}
+    <section class="side-section">
+      <h2 class="section-head"><a href="{{ s.refs_url }}">{{ crate::render::icons::TAG|safe }}Tags <span class="count">{{ s.tags }}</span></a></h2>
+      {% for t in s.tag_list %}
+      <div class="side-ref"><a href="{{ t.url }}">{{ t.name }}</a><span class="dot">·</span><time datetime="{{ t.time.iso }}" title="{{ t.time.full }}">{{ t.time.date }}</time>{% if let Some(badge) = t.badge %}<span class="pill">{{ badge }}</span>{% endif %}</div>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if !s.languages.is_empty() %}
+    <section class="side-section languages">
+      <h2 class="section-head">{{ crate::render::icons::CODE|safe }}Languages</h2>
+      {% let languages = s.languages %}{% include "partials/languages.html" %}
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% else %}
+{% if let Some(c) = latest %}
+<div class="latest-commit">
+  {% let a = c.author %}{% include "partials/author.html" %}<span class="dot">·</span><a class="subject" href="{{ c.url }}">{{ c.summary }}</a><span class="dot">·</span><time datetime="{{ c.time.iso }}" title="{{ c.time.full }}">{{ c.time.text }}</time>
+  <a class="mono sha" href="{{ c.url }}">{{ c.short }}</a>
+</div>
+{% endif %}
+<div class="card-section">
+{% include "partials/entries.html" %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}
+{% block after_card %}
+{% if let Some(r) = readme %}
+<section class="card readme-card" id="mg-readme">
+  <h2 class="section-head"><a href="{{ r.url }}">{{ crate::render::icons::BOOK_OPEN|safe }}{{ r.name }}</a></h2>
+  {% if let Some(h) = r.html %}
+  {% if r.markdown %}<div class="markdown">{{ h|safe }}</div>{% else %}<pre class="plain-pre">{{ h }}</pre>{% endif %}
+  {% else %}
+  <p class="muted">README is too large to display. <a href="{{ r.url }}">View file</a></p>
+  {% endif %}
+</section>
+{% endif %}
+{% if let Some(s) = summary %}{% if !s.languages.is_empty() %}
+<section class="card lang-card">
+  <h2 class="section-head">{{ crate::render::icons::CODE|safe }}Languages</h2>
+  {% let languages = s.languages %}{% include "partials/languages.html" %}
+</section>
+{% endif %}{% endif %}
+{% endblock %}

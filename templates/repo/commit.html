@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card-body commit-header">
+  <div class="commit-title-row">
+    <h2 class="commit-title">{{ summary }}</h2>
+    <div class="icon-group">
+      <a class="btn" href="{{ browse_url }}">{{ crate::render::icons::FOLDER_TREE|safe }}Browse files</a>
+      <a class="btn" href="{{ patch_url }}">.patch</a>
+      <a class="btn" href="{{ diff_url }}">.diff</a>
+    </div>
+  </div>
+  {% if !body_html.is_empty() %}<pre class="commit-body">{{ body_html|safe }}</pre>{% endif %}
+  <dl class="commit-facts">
+    <dt>Author</dt><dd>{% let a = author.who %}{% include "partials/author.html" %}</dd>
+    {% if let Some(c) = committer %}<dt>Committer</dt><dd>{% let a = c.who %}{% include "partials/author.html" %}&nbsp;<span class="muted">(<time datetime="{{ c.time.iso }}" title="{{ c.time.full }}">{{ c.time.text }}</time>)</span></dd>{% endif %}
+    <dt>Date</dt><dd><time datetime="{{ author.time.iso }}" title="{{ author.time.full }}" data-time="both">{{ author.time.full }}</time></dd>
+    <dt>Commit</dt><dd class="mono">{{ id }}{{ crate::web::pages::common::copy_button(id, "Copy commit hash")|safe }}</dd>
+    {% for p in parents %}<dt>Parent</dt><dd><a class="mono" href="{{ p.1 }}">{{ p.0 }}</a>{{ crate::web::pages::common::copy_button(p.0, "Copy parent hash")|safe }}</dd>{% endfor %}
+    {% if signed %}<dt>Signature</dt><dd><span class="pill">Signed</span></dd>{% endif %}
+  </dl>
+</div>
+
+<div class="diff-layout">
+  <nav class="diff-files">
+    <ul class="file-list">
+    {% for f in files %}
+      <li>
+        <span class="status-icon status-{{ f.status }}" title="{{ f.status_title }}">{{ f.icon|safe }}</span>
+        <a class="path" href="#diff-{{ loop.index }}" title="{{ f.path }}">{{ f.path }}</a>
+      </li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <div class="diff-main">
+    <div class="diff-toolbar">
+      <span class="pill-pair"><span class="pill pill-add">+{{ additions }}</span><span class="pill pill-del">−{{ deletions }}</span></span>
+      <span class="muted">{{ files.len() }} changed file{% if files.len() != 1 %}s{% endif %}</span>
+      <div class="diff-controls">
+        <button type="button" class="btn btn-ghost" data-action="toggle-files" hidden>{{ crate::render::icons::CHEVRONS_DOWN_UP|safe }}<span class="label">Collapse all</span></button>
+        <button type="button" class="btn btn-ghost" data-action="toggle-wrap" aria-pressed="false" hidden>{{ crate::render::icons::TEXT_WRAP|safe }}<span class="label">Wrap</span></button>
+      </div>
+    </div>
+    {% if truncated %}<p class="notice">Diff too large. View the <a href="{{ diff_url }}">.diff</a> for full changes.</p>{% endif %}
+    {% for f in files %}
+    <details class="diff-file" id="diff-{{ loop.index }}" open>
+      <summary class="diff-file-header">
+        <span class="chevron">{{ crate::render::icons::CHEVRON_DOWN|safe }}</span>
+        <span class="path">{{ f.path }}</span>
+        {% if !f.binary %}<span class="pill-pair">{% if f.additions > 0 %}<span class="pill pill-add">+{{ f.additions }}</span>{% endif %}{% if f.deletions > 0 %}<span class="pill pill-del">−{{ f.deletions }}</span>{% endif %}</span>{% endif %}
+        {% if let Some(m) = f.mode_change %}<span class="muted mono">{{ m }}</span>{% endif %}
+        {% if let Some(u) = f.view_url %}<a class="view" href="{{ u }}">{{ crate::render::icons::EYE|safe }}View file</a>{% endif %}
+      </summary>
+      {% if f.binary %}
+      <div class="card-body muted">Binary file changed.</div>
+      {% else if f.hunks.is_empty() %}
+      <div class="card-body muted">{% if f.truncated %}Diff too large. View the <a href="{{ diff_url }}">.diff</a> for full changes.{% else %}No content changes.{% endif %}</div>
+      {% else %}
+      <div class="code">
+        <table class="diff">
+        {% for h in f.hunks %}
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">{{ h.header }}</td></tr>
+          {% for l in h.lines %}
+          <tr class="{{ l.class }}"><td class="ln">{{ l.old }}</td><td class="ln">{{ l.new }}</td><td class="lc"><span class="sign">{{ l.sign }}</span>{{ l.text }}</td></tr>
+          {% endfor %}
+        {% endfor %}
+        </table>
+      </div>
+      {% if f.truncated %}<div class="card-body muted">Diff too large. View the <a href="{{ diff_url }}">.diff</a> for full changes.</div>{% endif %}
+      {% endif %}
+    </details>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

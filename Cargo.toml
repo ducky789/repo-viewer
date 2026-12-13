@@ -1,0 +1,43 @@
+[package]
+name = "repo-viewer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Serve the Git repository of the current directory over HTTP"
+publish = false
+
+[dependencies]
+ammonia = "4"
+anyhow = "1"
+askama = "0.16"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "tracing"] }
+bytes = "1"
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+gix = { version = "0.91", default-features = false, features = ["sha1", "sha256", "basic", "max-performance"] }
+jiff = { version = "1", features = ["tzdb-bundle-always"] }
+linkify = "0.12"
+# Every language lumis supports (SPEC §12.2).
+lumis = { version = "0.19.6", default-features = false, features = ["all-languages"] }
+moka = { version = "0.12", features = ["sync"] }
+pulldown-cmark = "0.13"
+qrcode = { version = "0.15", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tempfile = "3"
+thiserror = "2"
+tokei = { version = "15.0.0", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "io-std", "signal", "sync", "time", "net", "fs"] }
+tokio-stream = "0.1"
+tower-http = { version = "0.7", features = ["trace", "set-header", "compression-gzip", "compression-br", "timeout"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[dev-dependencies]
+insta = { version = "1", features = ["filters"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking"] }
+
+[build-dependencies]
+lumis-core = "6.3"
+sha2 = "0.11"

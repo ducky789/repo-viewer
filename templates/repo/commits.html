@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  {% include "partials/nav.html" %}
+  <h2 class="toolbar-title">{{ crate::render::icons::GIT_COMMIT_HORIZONTAL|safe }}Commits on <code class="pill pill-mono">{{ nav.selector.label }}</code>{% if nav.last.is_some() %}<span class="muted">in</span>{% include "partials/crumbs.html" %}{% endif %}</h2>
+</div>
+{% if groups.is_empty() %}
+<div class="card-body muted">No commits found.</div>
+{% endif %}
+<ul class="commit-list">
+{% for g in groups %}{% for c in g.commits %}
+  <li>
+    {% let a = c.author %}{% include "partials/author.html" %}
+    <a class="btn btn-icon btn-sm" href="{{ c.tree_url }}" title="Browse the repository at this point" aria-label="Browse the repository at this point">{{ crate::render::icons::FOLDER_TREE|safe }}</a>
+    <span class="sha-group"><a class="mono sha" href="{{ c.url }}">{{ c.short }}</a>{{ crate::web::pages::common::copy_button(c.id, "Copy commit hash")|safe }}</span>
+    <a class="subject" href="{{ c.url }}">{{ c.summary }}</a>
+    <time datetime="{{ c.time.iso }}" title="{{ c.time.full }}">{{ c.time.text }}</time>
+  </li>
+{% endfor %}{% endfor %}
+</ul>
+{% if limit_reached %}<p class="notice">Search limit reached.</p>{% endif %}
+<nav class="pager">
+  {% if let Some(u) = newer %}<a class="btn" href="{{ u }}">← Newer</a>{% else %}<span class="btn disabled">← Newer</span>{% endif %}
+  {% if let Some(u) = older %}<a class="btn" href="{{ u }}">Older →</a>{% else %}<span class="btn disabled">Older →</span>{% endif %}
+</nav>
+{% endblock %}

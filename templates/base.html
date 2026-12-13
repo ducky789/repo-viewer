@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Browser UI (e.g. the iPhone status bar area) in the page color: --page-bg in style.css. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>{{ l.full_title() }}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ l.style_url }}">
+<script src="{{ l.script_url }}" defer></script>
+{% for f in l.feeds %}<link rel="alternate" type="application/atom+xml" title="{{ f.0 }}" href="{{ f.1 }}">
+{% endfor %}
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="site-body"><div class="wrap">
+{% if let Some(rh) = l.repo %}
+<div class="repo-head">
+  <div class="repo-title-row">
+  <h1 class="repo-title"><a class="name" href="/">{{ rh.name }}</a></h1>
+  </div>
+  {% if let Some(d) = rh.description %}<p class="repo-description">{{ d }}</p>{% endif %}
+</div>
+<nav class="tabs">
+  <a class="tab {{ l.tab_class("code") }}" href="/">{{ crate::render::icons::BOOK_OPEN|safe }}Code</a>
+  <a class="tab {{ l.tab_class("commits") }}" href="/commits">{{ crate::render::icons::GIT_COMMIT_HORIZONTAL|safe }}Commits</a>
+  <a class="tab {{ l.tab_class("refs") }}" href="/refs">{{ crate::render::icons::GIT_BRANCH|safe }}Refs</a>
+</nav>
+<main class="card repo-card">
+{% block content %}{% endblock %}
+</main>
+{% block after_card %}{% endblock %}
+{% else %}
+<main class="page">
+{% block page %}{% endblock %}
+</main>
+{% endif %}
+</div></div>
+</body>
+</html>

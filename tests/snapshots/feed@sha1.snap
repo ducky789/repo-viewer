@@ -1,0 +1,23 @@
+---
+source: tests/web_pages.rs
+expression: /commits/main.atom
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>demo: commits on main</title>
+  <id>http://[host]/commits/main.atom</id>
+  <link rel="alternate" type="text/html" href="http://[host]/commits/main"/>
+  <link rel="self" type="application/atom+xml" href="http://[host]/commits/main.atom"/>
+  <updated>2026-03-04T05:06:07Z</updated>
+  <author><name>repo-viewer</name></author>
+
+  <entry>
+    <title>Initial import</title>
+    <id>http://[host]/commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0</id>
+    <link rel="alternate" type="text/html" href="http://[host]/commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0"/>
+    <updated>2026-03-04T05:06:07Z</updated>
+    <author><name>Test Author</name></author>
+    <content type="text">Body text.</content>
+  </entry>
+
+</feed>

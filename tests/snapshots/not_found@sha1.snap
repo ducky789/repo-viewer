@@ -1,0 +1,34 @@
+---
+source: tests/web_pages.rs
+expression: r.text().unwrap()
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Browser UI (e.g. the iPhone status bar area) in the page color: --page-bg in style.css. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>Not found - repo-viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css?v=[hash]">
+<script src="/static/app.js?v=[hash]" defer></script>
+
+
+</head>
+<body>
+<div class="site-body"><div class="wrap">
+
+<main class="page">
+
+<div class="card error">
+  <h1>Not found</h1>
+  <p><a href="/">Back to the repository</a></p>
+</div>
+
+</main>
+
+</div></div>
+</body>
+</html>

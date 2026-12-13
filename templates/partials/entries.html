@@ -1,0 +1,12 @@
+<ul class="entries">
+  {% if let Some(p) = parent_url %}<li class="entry up"><span class="twisty"></span><span class="icon">{{ crate::render::icons::CORNER_LEFT_UP|safe }}</span><a class="entry-name" href="{{ p }}">..</a><span class="entry-time"></span></li>{% endif %}
+  {% for e in entries %}
+  <li class="entry {{ e.class }}">
+    <span class="twisty">{% if e.class == "dir" %}{{ crate::render::icons::CHEVRON_RIGHT|safe }}{% endif %}</span>
+    <span class="icon">{{ e.icon|safe }}</span>
+    {% if let Some(u) = e.url %}<a class="entry-name" href="{{ u }}" title="{{ e.name }}">{{ e.name }}</a>{% else %}<span class="entry-name">{{ e.name }}</span>{% endif %}
+    {% if !e.suffix.is_empty() %}<span class="muted entry-suffix">{{ e.suffix }}</span>{% endif %}{% if e.exec %}<span class="exec" title="executable">*</span>{% endif %}{% if let Some(n) = e.lines %}<span class="muted entry-lines">({{ n }})</span>{% endif %}
+    <span class="entry-time">{% if let Some(t) = e.commit_time %}{% if let Some(u) = e.commit_url %}<a href="{{ u }}"><time datetime="{{ t.iso }}" title="{{ e.commit_summary }} ({{ t.full }})">{{ t.date }}</time></a>{% endif %}{% else %}—{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>

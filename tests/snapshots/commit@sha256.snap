@@ -1,0 +1,469 @@
+---
+source: tests/web_pages.rs
+expression: /commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Browser UI (e.g. the iPhone status bar area) in the page color: --page-bg in style.css. -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>Initial import · demo@874417d - repo-viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css?v=[hash]">
+<script src="/static/app.js?v=[hash]" defer></script>
+
+
+</head>
+<body>
+<div class="site-body"><div class="wrap">
+
+<div class="repo-head">
+  <div class="repo-title-row">
+  <h1 class="repo-title"><a class="name" href="/">demo</a></h1>
+  </div>
+  <p class="repo-description">Demo repository</p>
+</div>
+<nav class="tabs">
+  <a class="tab " href="/"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Code</a>
+  <a class="tab active" href="/commits"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></svg>Commits</a>
+  <a class="tab " href="/refs"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>Refs</a>
+</nav>
+<main class="card repo-card">
+
+<div class="card-body commit-header">
+  <div class="commit-title-row">
+    <h2 class="commit-title">Initial import</h2>
+    <div class="icon-group">
+      <a class="btn" href="/tree/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg>Browse files</a>
+      <a class="btn" href="/commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba.patch">.patch</a>
+      <a class="btn" href="/commit/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba.diff">.diff</a>
+    </div>
+  </div>
+  <pre class="commit-body">Body text.</pre>
+  <dl class="commit-facts">
+    <dt>Author</dt><dd><span class="author" title="Test Author"><span class="author-avatar author-initial" aria-hidden="true">T</span><span class="author-name">Test Author</span></span></dd>
+    <dt>Committer</dt><dd><span class="author" title="Test Committer"><span class="author-avatar author-initial" aria-hidden="true">T</span><span class="author-name">Test Committer</span></span>&nbsp;<span class="muted">(<time datetime="2026-03-04T05:06:07+00:00" title="2026-03-04 05:06:07 +00:00">2026-03-04 05:06</time>)</span></dd>
+    <dt>Date</dt><dd><time datetime="2026-03-04T05:06:07+00:00" title="2026-03-04 05:06:07 +00:00" data-time="both">2026-03-04 05:06:07 +00:00</time></dd>
+    <dt>Commit</dt><dd class="mono">874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba<button type="button" class="btn btn-icon copy" data-copy="874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba" title="Copy commit hash" aria-label="Copy commit hash" hidden><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5"/></svg></button></dd>
+    
+    
+  </dl>
+</div>
+
+<div class="diff-layout">
+  <nav class="diff-files">
+    <ul class="file-list">
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-1" title="Makefile">Makefile</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-2" title="README.md">README.md</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-3" title="a/b/c/deep.txt">a/b/c/deep.txt</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-4" title="big.lfs">big.lfs</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-5" title="bin/run.sh">bin/run.sh</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-6" title="crlf.txt">crlf.txt</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-7" title="data.bin">data.bin</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-8" title="docs/guide.md">docs/guide.md</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-9" title="img/logo.png">img/logo.png</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-10" title="index.html">index.html</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-11" title="latin1.txt">latin1.txt</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-12" title="link">link</a>
+      </li>
+    
+      <li>
+        <span class="status-icon status-A" title="Added"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span>
+        <a class="path" href="#diff-13" title="src/main.rs">src/main.rs</a>
+      </li>
+    
+    </ul>
+  </nav>
+  <div class="diff-main">
+    <div class="diff-toolbar">
+      <span class="pill-pair"><span class="pill pill-add">+33</span><span class="pill pill-del">−0</span></span>
+      <span class="muted">13 changed files</span>
+      <div class="diff-controls">
+        <button type="button" class="btn btn-ghost" data-action="toggle-files" hidden><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span class="label">Collapse all</span></button>
+        <button type="button" class="btn btn-ghost" data-action="toggle-wrap" aria-pressed="false" hidden><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m16 16-3 3 3 3"/><path d="M3 12h14.5a1 1 0 0 1 0 7H13"/><path d="M3 19h6"/><path d="M3 5h18"/></svg><span class="label">Wrap</span></button>
+      </div>
+    </div>
+    
+    
+    <details class="diff-file" id="diff-1" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">Makefile</span>
+        <span class="pill-pair"><span class="pill pill-add">+2</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/Makefile"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,2 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>all:</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>	echo hi</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-2" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">README.md</span>
+        <span class="pill-pair"><span class="pill pill-add">+11</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/README.md"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,11 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span># Demo Project</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span></td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>See the [guide](docs/guide.md), the [docs](docs) and ![logo](img/logo.png).</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">4</td><td class="lc"><span class="sign">+</span></td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">5</td><td class="lc"><span class="sign">+</span>Visit https://example.com today.</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">6</td><td class="lc"><span class="sign">+</span></td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">7</td><td class="lc"><span class="sign">+</span>```rust</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">8</td><td class="lc"><span class="sign">+</span>fn main() {}</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">9</td><td class="lc"><span class="sign">+</span>```</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">10</td><td class="lc"><span class="sign">+</span></td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">11</td><td class="lc"><span class="sign">+</span>&#60;script&#62;alert(1)&#60;/script&#62;</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-3" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">a/b/c/deep.txt</span>
+        <span class="pill-pair"><span class="pill pill-add">+1</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/a/b/c/deep.txt"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>deep</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-4" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">big.lfs</span>
+        <span class="pill-pair"><span class="pill pill-add">+3</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/big.lfs"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,3 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>version https://git-lfs.github.com/spec/v1</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>oid sha256:4d7a214614ab2935c943f9e0ff69d22eadbb8f32b1258daaa5e2ca24d17e2393</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>size 12345</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-5" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">bin/run.sh</span>
+        <span class="pill-pair"><span class="pill pill-add">+2</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/bin/run.sh"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,2 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>#!/bin/sh</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>echo run</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-6" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">crlf.txt</span>
+        <span class="pill-pair"><span class="pill pill-add">+3</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/crlf.txt"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,3 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>one</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>two</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>three</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-7" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">data.bin</span>
+        
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/data.bin"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="card-body muted">Binary file changed.</div>
+      
+    </details>
+    
+    <details class="diff-file" id="diff-8" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">docs/guide.md</span>
+        <span class="pill-pair"><span class="pill pill-add">+3</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/docs/guide.md"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,3 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span># Guide</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span></td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>[Back](../README.md)</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-9" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">img/logo.png</span>
+        
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/img/logo.png"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="card-body muted">Binary file changed.</div>
+      
+    </details>
+    
+    <details class="diff-file" id="diff-10" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">index.html</span>
+        <span class="pill-pair"><span class="pill pill-add">+1</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/index.html"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>&#60;html&#62;&#60;script&#62;alert(1)&#60;/script&#62;&#60;/html&#62;</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-11" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">latin1.txt</span>
+        <span class="pill-pair"><span class="pill pill-add">+1</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/latin1.txt"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>caf�</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-12" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">link</span>
+        <span class="pill-pair"><span class="pill pill-add">+1</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/link"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>README.md</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+    <details class="diff-file" id="diff-13" open>
+      <summary class="diff-file-header">
+        <span class="chevron"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="path">src/main.rs</span>
+        <span class="pill-pair"><span class="pill pill-add">+5</span></span>
+        
+        <a class="view" href="/blob/874417d88773c750513f4f89618ffcd9bdbcfeb4026c387d5248b156c0af30ba/src/main.rs"><svg class="icon-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>View file</a>
+      </summary>
+      
+      <div class="code">
+        <table class="diff">
+        
+          <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,5 @@</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>fn main() {</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>    /* multi</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>       line */</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">4</td><td class="lc"><span class="sign">+</span>    println!(&#34;hi&#34;);</td></tr>
+          
+          <tr class="add"><td class="ln"></td><td class="ln">5</td><td class="lc"><span class="sign">+</span>}</td></tr>
+          
+        
+        </table>
+      </div>
+      
+      
+    </details>
+    
+  </div>
+</div>
+
+</main>
+
+
+</div></div>
+</body>
+</html>
