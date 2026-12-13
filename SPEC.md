@@ -622,7 +622,7 @@ tree-sitter による構文解析ベースのハイライトを行う。正規�
 ### 12.3 HTML 出力とテーマ
 
 - HTML は `HtmlLinked` 系のフォーマッターで、CSS クラス付きの `<span>` として出力する。インラインスタイルは使わない（CSP の `style-src 'self'` を維持するため）。
-- テーマの CSS はビルド時（`build.rs`）に、設定とは無関係に固定の 2 テーマ（ライト: `github_light`、ダーク: `github_dark`）から生成して `style.css` に埋め込み、`prefers-color-scheme` で切り替える。
+- テーマの CSS はビルド時（`build.rs`）に、設定とは無関係に固定の 2 テーマ（ライト: `neovim_light`、ダーク: `neovim_dark`。Neovim 既定の配色）から生成して `style.css` に埋め込み、`prefers-color-scheme` で切り替える。
 - テーマはビルド時に決まり、起動時には変更できない。
 - 行番号と `id="L{n}"` は repo-viewer が付与する（§8.7）。ハイライト結果を行単位に分割し、行をまたぐ `<span>` は各行の末尾で閉じ、次の行の先頭で開き直す。
 
