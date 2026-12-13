@@ -7,8 +7,8 @@ use std::path::Path;
 use lumis_core::themes::{self, CssBuilder};
 use sha2::{Digest, Sha256};
 
-const LIGHT_THEME: &str = "neovim_light";
-const DARK_THEME: &str = "neovim_dark";
+const LIGHT_THEME: &str = "github_light";
+const DARK_THEME: &str = "github_dark";
 
 fn theme_css(name: &str) -> String {
     let theme = themes::get(name).unwrap_or_else(|_| panic!("lumis theme {name} not found"));
