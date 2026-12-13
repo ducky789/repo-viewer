@@ -60,7 +60,7 @@
         {% for h in f.hunks %}
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">{{ h.header }}</td></tr>
           {% for l in h.lines %}
-          <tr class="{{ l.class }}"><td class="ln">{{ l.old }}</td><td class="ln">{{ l.new }}</td><td class="lc"><span class="sign">{{ l.sign }}</span>{{ l.text }}</td></tr>
+          <tr class="{{ l.class }}"><td class="ln">{{ l.old }}</td><td class="ln">{{ l.new }}</td><td class="lc"><span class="sign">{{ l.sign }}</span>{{ l.html|safe }}</td></tr>
           {% endfor %}
         {% endfor %}
         </table>

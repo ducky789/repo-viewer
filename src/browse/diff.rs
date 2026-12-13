@@ -45,6 +45,11 @@ pub struct FileDiff {
     pub new_path: Option<String>,
     pub old_mode: Option<String>,
     pub new_mode: Option<String>,
+    /// Blob ids of the old and new side (`None` when absent or a submodule).
+    pub old_id: Option<gix::ObjectId>,
+    pub new_id: Option<gix::ObjectId>,
+    /// The new side is an executable file.
+    pub new_exec: bool,
     pub additions: usize,
     pub deletions: usize,
     pub binary: bool,
@@ -192,12 +197,19 @@ pub fn commit_diff(
             Some((_, m, id)) => content(repo, *m, *id)?,
             None => Vec::new(),
         };
+        let blob_id = |x: &Option<(String, EntryMode, gix::ObjectId)>| match x {
+            Some((_, m, id)) if !m.is_commit() => Some(*id),
+            _ => None,
+        };
         let mut file = FileDiff {
             status,
             old_path: old.as_ref().map(|(p, _, _)| p.clone()),
             new_path: new.as_ref().map(|(p, _, _)| p.clone()),
             old_mode: old.as_ref().map(|(_, m, _)| mode_str(*m)),
             new_mode: new.as_ref().map(|(_, m, _)| mode_str(*m)),
+            old_id: blob_id(&old),
+            new_id: blob_id(&new),
+            new_exec: new.as_ref().is_some_and(|(_, m, _)| m.is_executable()),
             additions: 0,
             deletions: 0,
             binary: is_binary(&old_data) || is_binary(&new_data),
@@ -347,6 +359,9 @@ mod tests {
             new_path: None,
             old_mode: None,
             new_mode: None,
+            old_id: None,
+            new_id: None,
+            new_exec: false,
             additions: 0,
             deletions: 0,
             binary: false,

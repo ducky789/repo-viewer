@@ -1,5 +1,6 @@
 ---
 source: tests/web_pages.rs
+assertion_line: 145
 expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
 ---
 <!DOCTYPE html>
@@ -149,9 +150,9 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,2 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>all:</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-function">all</span><span class="l-operator">:</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>	echo hi</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>	<span class="l-function-builtin">echo</span> <span class="l-variable-parameter">hi</span></td></tr>
           
         
         </table>
@@ -174,11 +175,11 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,11 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span># Demo Project</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-markup-heading-1"># Demo Project</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span></td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span><span class="l-markup-heading-1"></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>See the [guide](docs/guide.md), the [docs](docs) and ![logo](img/logo.png).</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>See the <span class="l-markup-link">[</span><span class="l-markup-link-label">guide</span><span class="l-markup-link">](</span><span class="l-markup-link-url">docs/guide.md</span><span class="l-markup-link">)</span>, the <span class="l-markup-link">[</span><span class="l-markup-link-label">docs</span><span class="l-markup-link">](</span><span class="l-markup-link-url">docs</span><span class="l-markup-link">)</span> and <span class="l-markup-link">![</span><span class="l-markup-link-label">logo</span><span class="l-markup-link">](</span><span class="l-markup-link-url">img/logo.png</span><span class="l-markup-link">)</span>.</td></tr>
           
           <tr class="add"><td class="ln"></td><td class="ln">4</td><td class="lc"><span class="sign">+</span></td></tr>
           
@@ -186,15 +187,15 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
           
           <tr class="add"><td class="ln"></td><td class="ln">6</td><td class="lc"><span class="sign">+</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">7</td><td class="lc"><span class="sign">+</span>```rust</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">7</td><td class="lc"><span class="sign">+</span><span class="l-markup-raw-block"><span class="l-markup-raw-block">```</span><span class="l-label"><span class="l-label">rust</span></span></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">8</td><td class="lc"><span class="sign">+</span>fn main() {}</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">8</td><td class="lc"><span class="sign">+</span><span class="l-markup-raw-block"><span class="l-keyword-function"><span class="l-punctuation-special"></span>fn</span> <span class="l-function">main</span><span class="l-punctuation-bracket">()</span> <span class="l-punctuation-bracket">{}</span></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">9</td><td class="lc"><span class="sign">+</span>```</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">9</td><td class="lc"><span class="sign">+</span><span class="l-markup-raw-block"><span class="l-markup-raw-block"><span class="l-punctuation-special"></span>```</span></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">10</td><td class="lc"><span class="sign">+</span></td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">10</td><td class="lc"><span class="sign">+</span><span class="l-markup-raw-block"></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">11</td><td class="lc"><span class="sign">+</span>&#60;script&#62;alert(1)&#60;/script&#62;</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">11</td><td class="lc"><span class="sign">+</span><span class="l-tag-delimiter">&lt;</span><span class="l-tag">script</span><span class="l-tag-delimiter">&gt;</span><span class="l-function-call">alert</span><span class="l-punctuation-bracket">(</span><span class="l-number">1</span><span class="l-punctuation-bracket">)</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">script</span><span class="l-tag-delimiter">&gt;</span></td></tr>
           
         
         </table>
@@ -267,9 +268,9 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,2 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>#!/bin/sh</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-keyword-directive">#!/bin/sh</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>echo run</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">run</span></td></tr>
           
         
         </table>
@@ -332,11 +333,11 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,3 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span># Guide</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-markup-heading-1"># Guide</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span></td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span><span class="l-markup-heading-1"></span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>[Back](../README.md)</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span><span class="l-markup-link">[</span><span class="l-markup-link-label">Back</span><span class="l-markup-link">](</span><span class="l-markup-link-url">../README.md</span><span class="l-markup-link">)</span></td></tr>
           
         
         </table>
@@ -372,7 +373,7 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>&#60;html&#62;&#60;script&#62;alert(1)&#60;/script&#62;&#60;/html&#62;</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-tag-delimiter">&lt;</span><span class="l-tag">html</span><span class="l-tag-delimiter">&gt;&lt;</span><span class="l-tag">script</span><span class="l-tag-delimiter">&gt;</span><span class="l-function-call">alert</span><span class="l-punctuation-bracket">(</span><span class="l-number">1</span><span class="l-punctuation-bracket">)</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">script</span><span class="l-tag-delimiter">&gt;&lt;/</span><span class="l-tag">html</span><span class="l-tag-delimiter">&gt;</span></td></tr>
           
         
         </table>
@@ -441,15 +442,15 @@ expression: /commit/d8c9f452eb843e97ba619432775fb3daf44ab8f0
         
           <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="lc">@@ -0,0 +1,5 @@</td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span>fn main() {</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">1</td><td class="lc"><span class="sign">+</span><span class="l-keyword-function">fn</span> <span class="l-function">main</span><span class="l-punctuation-bracket">()</span> <span class="l-punctuation-bracket">{</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>    /* multi</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">2</td><td class="lc"><span class="sign">+</span>    <span class="l-comment">/* multi</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span>       line */</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">3</td><td class="lc"><span class="sign">+</span><span class="l-comment">       line */</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">4</td><td class="lc"><span class="sign">+</span>    println!(&#34;hi&#34;);</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">4</td><td class="lc"><span class="sign">+</span>    <span class="l-keyword-exception">println!</span><span class="l-punctuation-bracket">(</span><span class="l-string">&quot;hi&quot;</span><span class="l-punctuation-bracket">)</span><span class="l-punctuation-delimiter">;</span></td></tr>
           
-          <tr class="add"><td class="ln"></td><td class="ln">5</td><td class="lc"><span class="sign">+</span>}</td></tr>
+          <tr class="add"><td class="ln"></td><td class="ln">5</td><td class="lc"><span class="sign">+</span><span class="l-punctuation-bracket">}</span></td></tr>
           
         
         </table>

@@ -14,7 +14,7 @@ use crate::browse::diff::{self, Limits, LineKind};
 use crate::browse::revspec;
 use crate::browse::{commit, log, refs};
 use crate::error::WebError;
-use crate::render::highlight::escape;
+use crate::render::highlight::{self, escape};
 use crate::render::url::repo_path;
 use crate::web::{AppState, gitstream};
 
@@ -186,7 +186,8 @@ pub struct LineView {
     pub old: String,
     pub new: String,
     pub sign: &'static str,
-    pub text: String,
+    /// HTML: escaped text, with syntax highlighting when available.
+    pub html: String,
 }
 
 pub struct HunkView {
@@ -367,10 +368,12 @@ fn commit_html(ctx: &Ctx, id: gix::ObjectId) -> Result<Response, WebError> {
             who: AuthorView::new(&d.committer.name),
             time: TimeView::new(d.committer.time, tz),
         });
+    let parent = d.parents.first().copied();
     let files = cd
         .files
         .iter()
-        .map(|f| FileView {
+        .map(|f| (f, highlight_sides(ctx, &repo, id, parent, f)))
+        .map(|(f, (old_hl, new_hl))| FileView {
             status: f.status,
             icon: status_icon(f.status).0,
             status_title: status_icon(f.status).1,
@@ -413,7 +416,17 @@ fn commit_html(ctx: &Ctx, id: gix::ObjectId) -> Result<Response, WebError> {
                                 LineKind::Del => "-",
                                 LineKind::Context => " ",
                             },
-                            text: l.text.clone(),
+                            html: {
+                                let (side, no) = match l.kind {
+                                    LineKind::Add => (&new_hl, l.new_no),
+                                    _ => (&old_hl, l.old_no),
+                                };
+                                side.as_ref()
+                                    .zip(no)
+                                    .and_then(|(lines, n)| lines.get(n as usize - 1))
+                                    .cloned()
+                                    .unwrap_or_else(|| escape(&l.text))
+                            },
                         })
                         .collect(),
                 })
@@ -447,6 +460,59 @@ fn commit_html(ctx: &Ctx, id: gix::ObjectId) -> Result<Response, WebError> {
         deletions: cd.deletions,
         truncated: cd.truncated,
     })
+}
+
+/// Syntax-highlighted lines of the old and new side of a file diff (SPEC §8.10),
+/// indexed by line number - 1. A side is `None` when it is absent, too large,
+/// in an unknown language, or highlighting fails.
+fn highlight_sides(
+    ctx: &Ctx,
+    repo: &gix::Repository,
+    commit: gix::ObjectId,
+    parent: Option<gix::ObjectId>,
+    f: &diff::FileDiff,
+) -> (Option<Vec<String>>, Option<Vec<String>>) {
+    if f.binary || f.hunks.is_empty() {
+        return (None, None);
+    }
+    let max = ctx.st.config.web.max_highlight_bytes;
+    let text = |id: Option<gix::ObjectId>| -> Option<String> {
+        let id = id?;
+        if crate::browse::blob::size(repo, id).ok()? > max {
+            return None;
+        }
+        let data = crate::browse::blob::read(repo, id).ok()?;
+        Some(String::from_utf8_lossy(&data).replace("\r\n", "\n"))
+    };
+    let (old_text, new_text) = (text(f.old_id), text(f.new_id));
+    // The language is decided by the new side, or the old side for deletions.
+    let lang = match (f.new_id, &new_text, f.old_id, &old_text, parent) {
+        (Some(id), Some(t), ..) => {
+            let path = f.new_path.as_deref().unwrap_or("");
+            match ctx.st.linguist.detect(commit, path, id, f.new_exec) {
+                Ok(lang) => lang.and_then(highlight::language_for_linguist),
+                Err(()) => highlight::language_for_path(path, t),
+            }
+        }
+        (None, _, Some(id), Some(t), Some(parent)) => {
+            let path = f.old_path.as_deref().unwrap_or("");
+            match ctx.st.linguist.detect(parent, path, id, false) {
+                Ok(lang) => lang.and_then(highlight::language_for_linguist),
+                Err(()) => highlight::language_for_path(path, t),
+            }
+        }
+        _ => None,
+    };
+    let Some(lang) = lang else {
+        return (None, None);
+    };
+    let hl = |t: Option<String>| {
+        let t = t?;
+        let lines = highlight::highlight_lines(lang, &t)?;
+        // Only use the result if it lines up with the diff's line numbers.
+        (lines.len() == t.lines().count()).then_some(lines)
+    };
+    (hl(old_text), hl(new_text))
 }
 
 pub struct BranchRow {
